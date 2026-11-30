@@ -150,7 +150,7 @@ def build_feed():
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>{TITLE}</title><body style="font-family:system-ui;max-width:640px;margin:2em auto;padding:0 1em">
 <h1>{TITLE}</h1><p>{html.escape(DESCRIPTION)}</p>
-<p>Flux à ajouter dans Podcast Addict : <code>{BASE_URL}/feed.xml</code></p>
+<p><a href="podcast://{BASE_URL[8:]}/feed.xml" style="display:inline-block;background:#A61B1B;color:#fff;padding:.7em 1.2em;border-radius:8px;text-decoration:none;font-weight:600">S'abonner sur iPhone (Apple Podcasts)</a></p><p>Autres applis (Podcast Addict, Overcast, Pocket Casts…) : ajouter ce flux par URL<br><code>{BASE_URL}/feed.xml</code></p>
 <ul style="line-height:2.4">{''.join(rows)}</ul></body></html>
 """, encoding="utf-8")
     print(f"feed.xml : {len(items)} épisode(s)")
