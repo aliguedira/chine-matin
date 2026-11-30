@@ -72,7 +72,7 @@ def ensure_voice():
 def make_audio(md_path: Path):
     meta, body = parse(md_path)
     onnx = ensure_voice()
-    out = ROOT / "audio" / f"{meta['date']}.mp3"
+    out = ROOT / "audio" / f"{md_path.stem}.mp3"
     out.parent.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         wav = Path(td) / "ep.wav"
@@ -102,12 +102,13 @@ def build_feed():
     items, rows = [], []
     for md in eps:
         meta, body = parse(md)
-        mp3 = ROOT / "audio" / f"{meta['date']}.mp3"
+        mp3 = ROOT / "audio" / f"{md.stem}.mp3"
         if not mp3.exists():
             continue
         dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                              "-of", "csv=p=0", str(mp3)]).decode().strip())
-        pub = datetime.fromisoformat(meta["date"]).replace(hour=6, minute=50, tzinfo=timezone.utc)
+        hh, mm = (meta.get("time") or "06:50").split(":")
+        pub = datetime.fromisoformat(meta["date"]).replace(hour=int(hh), minute=int(mm), tzinfo=timezone.utc)
         url = f"{BASE_URL}/audio/{mp3.name}"
         notes = "<p>" + "</p><p>".join(html.escape(p) for p in body.split("\n\n")) + "</p>"
         if meta["sources"]:
@@ -116,7 +117,7 @@ def build_feed():
         title = f"{meta['date']} · {meta['title']}"
         items.append(f"""    <item>
       <title>{html.escape(title)}</title>
-      <guid isPermaLink="false">chine-matin-{meta['date']}</guid>
+      <guid isPermaLink="false">chine-matin-{md.stem}</guid>
       <pubDate>{email.utils.format_datetime(pub)}</pubDate>
       <enclosure url="{url}" length="{mp3.stat().st_size}" type="audio/mpeg"/>
       <itunes:duration>{int(dur)}</itunes:duration>
