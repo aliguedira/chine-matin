@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Le point Chine du matin</title>
+    <link>https://aliguedira.github.io/chine-matin/</link>
+    <atom:link href="https://aliguedira.github.io/chine-matin/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>fr</language>
+    <description>Trois minutes chaque matin pour comprendre la Chine de l&#x27;intérieur : les grands sujets, les acteurs de la décision, le calendrier politique et les débats du moment, d&#x27;après la presse de Chine continentale et de Hong Kong. Synthèse générée automatiquement par Claude.</description>
+    <itunes:summary>Trois minutes chaque matin pour comprendre la Chine de l&#x27;intérieur : les grands sujets, les acteurs de la décision, le calendrier politique et les débats du moment, d&#x27;après la presse de Chine continentale et de Hong Kong. Synthèse générée automatiquement par Claude.</itunes:summary>
+    <itunes:author>Claude pour Ali Guedira</itunes:author>
+    <itunes:image href="https://aliguedira.github.io/chine-matin/cover.png"/>
+    <itunes:category text="News"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:block>Yes</itunes:block>
+    <lastBuildDate>Mon, 30 Nov 2026 07:23:26 +0000</lastBuildDate>
+    <item>
+      <title>2026-11-30 · Kim attendu à Pékin, Taïwan vu de Pékin, la chute du patron de Shanghai</title>
+      <guid isPermaLink="false">chine-matin-2026-11-30</guid>
+      <pubDate>Mon, 30 Nov 2026 06:50:00 +0000</pubDate>
+      <enclosure url="https://aliguedira.github.io/chine-matin/audio/2026-11-30.mp3" length="1278503" type="audio/mpeg"/>
+      <itunes:duration>159</itunes:duration>
+      <description><![CDATA[<p>Bonjour. Nous sommes le lundi trente novembre, et voici votre point Chine du matin.</p><p>Le sujet du jour : Kim Jong Un est attendu à Pékin. Xinhua et l&#x27;agence nord-coréenne ont annoncé ce matin, en même temps, une visite d&#x27;État du dirigeant nord-coréen, à l&#x27;invitation de Xi Jinping. Aucune date n&#x27;est donnée, comme toujours avec Pyongyang. Vu de Pékin, c&#x27;est la suite logique d&#x27;une année chargée : Xi s&#x27;est rendu à Pyongyang en juin, pour les soixante-cinq ans du traité d&#x27;amitié sino-coréen. La presse officielle insiste sur l&#x27;« amitié traditionnelle ». La presse de Hong Kong, elle, rappelle l&#x27;enjeu : Pékin veut rester le premier partenaire de la Corée du Nord, au moment où Moscou s&#x27;en est beaucoup rapproché.</p><p>Deuxième sujet : Taïwan. Samedi, aux élections locales, le Parti démocrate progressiste, au pouvoir à Taipei, a pris Taichung et le comté de Hsinchu, où se trouve TSMC. Le Kuomintang garde Taipei et New Taipei. La réponse de Pékin passe par le Bureau des affaires de Taïwan, l&#x27;organe du Conseil des affaires d&#x27;État chargé du dossier. Sa ligne : ces résultats ne changent rien au cap, l&#x27;opinion taïwanaise veut la paix, et la réunification « ne peut pas être arrêtée ». Retenez ce réflexe : Pékin commente toujours les élections taïwanaises, mais jamais comme un scrutin entre égaux.</p><p>Qui décide ? Chen Jining, jusqu&#x27;à la semaine dernière secrétaire du Parti à Shanghai, est sous enquête de la Commission centrale d&#x27;inspection disciplinaire. Ancien président de l&#x27;université Tsinghua, ancien maire de Pékin, il siégeait au Bureau politique, les vingt-quatre personnes au sommet du Parti. C&#x27;est le quatrième membre de ce Bureau visé depuis 2025. Pourquoi c&#x27;est important : le poste de Shanghai mène d&#x27;habitude au Comité permanent, le cercle des sept. Xi Jinping et le Premier ministre Li Qiang y sont passés. Le siège est vacant, à moins d&#x27;un an du vingt et unième congrès du Parti.</p><p>Une brève société, qui vous parlera : le South China Morning Post décrit des enseignants chinois débordés par les exigences jugées « irrationnelles » de parents, signe d&#x27;une forte anxiété sur l&#x27;avenir des enfants.</p><p>Le calendrier : décembre est le mois de l&#x27;économie. Le Bureau politique se réunit d&#x27;abord pour fixer le ton, puis vient la Conférence centrale sur le travail économique, qui donne les priorités de l&#x27;année suivante. Ce sera la dernière avant le congrès.</p><p>Le mot du jour : wěnshì jīzhì, le « mécanisme de stabilisation du marché ». Depuis la réunion du Conseil des affaires d&#x27;État du six novembre, présidée par Li Qiang, Pékin veut transformer le soutien à la Bourse, jusqu&#x27;ici ponctuel, en dispositif permanent.</p><p>C&#x27;était le point Chine. Bonne journée, et à demain.</p><p><b>Sources</b></p><ul><li>Xinhua / KCNA, annonce de la visite d&#x27;État de Kim Jong Un (30 nov. 2026)</li><li>Bureau des affaires de Taïwan (国台办), réaction aux élections locales du 28 nov.</li><li>South China Morning Post, couverture des élections taïwanaises et des écoles (29 nov.)</li><li>CCDI / Xinhua, enquête visant Chen Jining (24 nov.)</li><li>Conseil des affaires d&#x27;État, réunion exécutive du 6 nov. ; 21世纪经济报道 (10 nov.)</li></ul>]]></description>
+    </item>
+  </channel>
+</rss>
