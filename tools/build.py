@@ -134,7 +134,7 @@ def build_feed():
     <language>fr</language>
     <description>{html.escape(DESCRIPTION)}</description>
     <itunes:summary>{html.escape(DESCRIPTION)}</itunes:summary>
-    <itunes:author>Claude pour Ali Guedira</itunes:author>
+    <itunes:author>Le point Chine du matin</itunes:author>
     <itunes:image href="{BASE_URL}/cover.png"/>
     <itunes:category text="News"/>
     <itunes:explicit>false</itunes:explicit>
