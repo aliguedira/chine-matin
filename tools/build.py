@@ -25,6 +25,10 @@ BASE_URL = "https://aliguedira.github.io/chine-matin"
 VOICE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx"
 VOICE_DIR = Path(os.environ.get("VOICE_DIR", "/tmp/piper-voice"))
 KEEP = 30  # nombre d'épisodes conservés dans le flux
+# Identifiant du podcast (UUIDv5 du flux, norme Podcast Index) et préfixe de mesure OP3
+PODCAST_GUID = "51d7a232-4526-548a-9ae2-3ccd9040a090"
+OP3 = f"https://op3.dev/e,pg={PODCAST_GUID}/"
+STATS_URL = f"https://op3.dev/show/{PODCAST_GUID}"
 
 TITLE = "Le point Chine du matin"
 DESCRIPTION = ("Trois minutes chaque matin pour comprendre la Chine de l'intérieur : "
@@ -109,7 +113,7 @@ def build_feed():
                                              "-of", "csv=p=0", str(mp3)]).decode().strip())
         hh, mm = (meta.get("time") or "06:50").split(":")
         pub = datetime.fromisoformat(meta["date"]).replace(hour=int(hh), minute=int(mm), tzinfo=timezone.utc)
-        url = f"{BASE_URL}/audio/{mp3.name}"
+        url = OP3 + f"{BASE_URL}/audio/{mp3.name}".removeprefix("https://")
         notes = "<p>" + "</p><p>".join(html.escape(p) for p in body.split("\n\n")) + "</p>"
         if meta["sources"]:
             notes += "<p><b>Sources</b></p><ul>" + "".join(
@@ -124,14 +128,15 @@ def build_feed():
       <description><![CDATA[{notes}]]></description>
     </item>""")
         rows.append(f'<li><b>{html.escape(meta["date"])}</b> — {html.escape(meta["title"])} '
-                    f'<audio controls preload="none" src="audio/{mp3.name}"></audio></li>')
+                    f'<audio controls preload="none" src="{url}"></audio></li>')
     now = email.utils.format_datetime(datetime.now(timezone.utc))
     feed = f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
   <channel>
     <title>{TITLE}</title>
     <link>{BASE_URL}/</link>
     <atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+    <podcast:guid>{PODCAST_GUID}</podcast:guid>
     <language>fr</language>
     <description>{html.escape(DESCRIPTION)}</description>
     <itunes:summary>{html.escape(DESCRIPTION)}</itunes:summary>
