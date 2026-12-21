@@ -1,0 +1,20 @@
+# Prévient le Podcast Index (et donc OP3, qui s'en sert pour les statistiques)
+# qu'un nouvel épisode est en ligne, une fois le site GitHub Pages déployé.
+name: Ping Podcast Index
+
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notifier le Podcast Index
+        run: |
+          sleep 30
+          curl -fsS -A "chine-matin-feed-ping/1.0" \
+            "https://api.podcastindex.org/api/1.0/hub/pubnotify?url=https%3A%2F%2Faliguedira.github.io%2Fchine-matin%2Ffeed.xml"
